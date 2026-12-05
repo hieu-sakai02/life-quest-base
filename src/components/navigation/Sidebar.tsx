@@ -14,6 +14,7 @@ const ICONS = {
   shield: { idle: 'shield-outline', current: 'shield' },
   diamond: { idle: 'diamond-outline', current: 'diamond' },
   flag: { idle: 'flag-outline', current: 'flag' },
+  people: { idle: 'people-outline', current: 'people' },
 } as const satisfies Record<string, { idle: keyof typeof Ionicons.glyphMap; current: keyof typeof Ionicons.glyphMap }>;
 
 const DESTINATIONS = [
@@ -23,6 +24,7 @@ const DESTINATIONS = [
   { href: '/character', label: 'navigation.character', icon: 'shield' },
   { href: '/rewards', label: 'navigation.rewards', icon: 'diamond' },
   { href: '/progress', label: 'navigation.progress', icon: 'flag' },
+  { href: '/party', label: 'navigation.party', icon: 'people' },
 ] as const;
 
 function isCurrent(pathname: string, href: string): boolean {

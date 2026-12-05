@@ -11,9 +11,28 @@ import {
   BASE_STAT_VALUE,
   CAMPAIGN_CHAPTER_STAGE_COUNTS,
   CLASS_PRIMARY_STAT_BONUS,
+  PARTY_CHEER_DAILY_CAP,
+  PARTY_NUDGE_DAILY_CAP,
+  PARTY_SEASON_ITEM_COUNT,
+  PARTY_STREAK_BASE_RECOVERIES,
+  PARTY_STREAK_MAX_RECOVERIES_PER_SEASON,
+  PARTY_STREAK_RECOVERY_INTERVAL_DAYS,
   PASSIVE_EXPERIENCE_RATE,
   STAT_POINTS_PER_LEVEL,
 } from '../src/domain/rules';
+import {
+  buildMomentStoragePath,
+  extractInviteCode,
+  normalizeInviteCode,
+  PartyError,
+  sortOccasionsByMonth,
+  validateCheerEmoji,
+} from '../src/domain/services/partyService';
+import {
+  buildAnonymizedSummaryInput,
+  resolveWeeklySummary,
+  validateAiWeeklySummary,
+} from '../src/domain/services/partySummaryService';
 import {
   advanceCampaignProgress,
   defaultCampaignProgress,
@@ -2942,9 +2961,157 @@ function checkCampaignRules(): void {
   assert.equal(chapterDone.stagesCleared, 0);
 }
 
+function checkPartyRules(): void {
+  assert.equal(PARTY_SEASON_ITEM_COUNT, 12);
+  assert.equal(PARTY_STREAK_BASE_RECOVERIES, 1);
+  assert.equal(PARTY_STREAK_RECOVERY_INTERVAL_DAYS, 7);
+  assert.equal(PARTY_STREAK_MAX_RECOVERIES_PER_SEASON, 3);
+  assert.equal(PARTY_CHEER_DAILY_CAP, 3);
+  assert.equal(PARTY_NUDGE_DAILY_CAP, 1);
+
+  assert.equal(extractInviteCode('lifequest://party/join?code=abcd2345'), 'ABCD2345');
+  assert.equal(normalizeInviteCode('  abcd2345 '), 'ABCD2345');
+  assert.throws(() => normalizeInviteCode('ABCO1234'), PartyError);
+  assert.equal(validateCheerEmoji('fire'), 'fire');
+  assert.throws(() => validateCheerEmoji('wave'), PartyError);
+
+  const path = buildMomentStoragePath('party-1', 'user-1', new Date(2026, 11, 4, 10, 0, 0));
+  assert.ok(path.startsWith('party-1/user-1/2026-12-04-'));
+  assert.ok(path.endsWith('.jpg'));
+
+  const sortedDec = sortOccasionsByMonth(
+    [
+      {
+        id: 'back_to_school',
+        titleKey: 'party.occasions.back_to_school.title',
+        descriptionKey: 'party.occasions.back_to_school.desc',
+        badgeKey: 'back_to_school',
+        suggestedMonths: [8, 9],
+        defaultCategory: 'learning',
+        targetQuests: 15,
+        minActiveDays: 3,
+        icon: 'book',
+        accentColor: '#7F9A76',
+      },
+      {
+        id: 'exam_season',
+        titleKey: 'party.occasions.exam_season.title',
+        descriptionKey: 'party.occasions.exam_season.desc',
+        badgeKey: 'exam_season',
+        suggestedMonths: [12, 1, 5, 6],
+        defaultCategory: 'learning',
+        targetQuests: 20,
+        minActiveDays: 4,
+        icon: 'school',
+        accentColor: '#E8D5A3',
+      },
+    ],
+    12,
+  );
+  assert.equal(sortedDec[0]?.id, 'exam_season');
+
+  const anonymized = buildAnonymizedSummaryInput(
+    {
+      name: 'Secret Party Name',
+      goalCategory: 'learning',
+      occasionId: 'exam_season',
+      memberCount: 3,
+      maxMembers: 5,
+      weeklyGoal: 20,
+      teamWeekDone: 12,
+      myInviteCount: 2,
+      isOwner: true,
+      weeklyBadgeKey: null,
+      unityToday: true,
+    },
+    [
+      {
+        userId: 'u1',
+        nickname: 'LinhSecret',
+        isMe: true,
+        classId: 'mage',
+        level: 5,
+        todayDone: 2,
+        weekActiveDays: 4,
+        weekDone: 7,
+        weekRank: 1,
+        streakDays: 4,
+        canRecoverStreak: false,
+        canBeVouched: false,
+        todayMomentPath: null,
+        todayCheerCount: 1,
+        allowNudges: true,
+        nudgedByMeToday: false,
+      },
+      {
+        userId: 'u2',
+        nickname: 'MinhSecret',
+        isMe: false,
+        classId: 'warrior',
+        level: 3,
+        todayDone: 1,
+        weekActiveDays: 3,
+        weekDone: 5,
+        weekRank: 2,
+        streakDays: 3,
+        canRecoverStreak: false,
+        canBeVouched: false,
+        todayMomentPath: null,
+        todayCheerCount: 0,
+        allowNudges: true,
+        nudgedByMeToday: false,
+      },
+    ],
+  );
+  const serialized = JSON.stringify(anonymized);
+  assert.equal(serialized.includes('LinhSecret'), false);
+  assert.equal(serialized.includes('MinhSecret'), false);
+  assert.equal(serialized.includes('Secret Party Name'), false);
+  assert.equal(anonymized.members[0]?.label, 'Member 1');
+
+  // Guardrail accepts grounded numbers
+  assert.ok(
+    validateAiWeeklySummary(
+      'This week 2/3 members logged 12 quests toward the 20 quest challenge (8 left).',
+      anonymized,
+    ),
+  );
+  // Guardrail rejects hallucinated numbers, URLs, emails, and short noise
+  assert.equal(
+    validateAiWeeklySummary('Great week with 999 quests completed by everyone!', anonymized),
+    null,
+  );
+  assert.equal(
+    validateAiWeeklySummary('Great week! Visit https://example.com for more.', anonymized),
+    null,
+  );
+  assert.equal(
+    validateAiWeeklySummary('Contact team@example.com for your 12 quests.', anonymized),
+    null,
+  );
+  assert.equal(validateAiWeeklySummary('Too short', anonymized), null);
+
+  const fallbackVi = resolveWeeklySummary('Hallucinated 777 quests', anonymized, 'vi', timestamp);
+  assert.equal(fallbackVi.source, 'template');
+  assert.ok(fallbackVi.text.includes('12/20'));
+
+  const validAi = resolveWeeklySummary(
+    'Party of 3 stayed steady with 12 quests completed across 7 combined active days.',
+    anonymized,
+    'en',
+    timestamp,
+  );
+  assert.equal(validAi.source, 'ai');
+
+  // All 12 seasonal item keys exist in both EN and VI
+  assert.equal(Object.keys(en.party.collection.items).length, 12);
+  assert.equal(Object.keys(vi.party.collection.items).length, 12);
+}
+
 checkActivityRules();
 checkAchievementRules();
 checkCampaignRules();
+checkPartyRules();
 checkCompletionRollback()
   .then(() => checkProgressPersistence())
   // Local SQLite migration fixtures removed after the Supabase cutover.

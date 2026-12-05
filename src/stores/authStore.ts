@@ -3,6 +3,8 @@ import { create } from 'zustand';
 
 import { supabase } from '@/data/supabase/client';
 import { resetBootstrap } from '@/game/bootstrap';
+import { usePartyStore } from '@/stores/partyStore';
+import { useSettingsStore } from '@/stores/settingsStore';
 
 interface AuthState {
   ready: boolean;
@@ -26,6 +28,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   signOut: async () => {
     await supabase.auth.signOut();
     resetBootstrap();
+    usePartyStore.getState().reset();
+    const currentLanguage = useSettingsStore.getState().language;
+    useSettingsStore.getState().setLanguage(currentLanguage, false);
     set({ session: null, user: null });
   },
 }));

@@ -6,7 +6,7 @@ import {
 import { getInventory, listItems } from '@/data/repositories/inventoryRepository';
 import { findPlayer } from '@/data/repositories/playerRepository';
 import { listUnlockedAchievements } from '@/data/repositories/progressRepository';
-import { getSetting } from '@/data/repositories/settingsRepository';
+import { getSetting, setSetting } from '@/data/repositories/settingsRepository';
 import { assignSystemQuests } from '@/game/commands/assignSystemQuests';
 import { loadCampaignProgress } from '@/game/commands/loadCampaignProgress';
 import { syncAdventureSkills } from '@/game/skills/syncAdventureSkills';
@@ -29,15 +29,21 @@ async function bootstrapOnce(): Promise<void> {
   }
 
   try {
-    const savedLanguage = await getSetting('language');
-    if (isAppLanguage(savedLanguage)) {
-      await applySavedLanguage(savedLanguage);
-    } else if (isAppLanguage(i18n.language)) {
-      useSettingsStore.getState().setLanguage(i18n.language);
+    const { language: chosenLanguage, languageExplicit } = useSettingsStore.getState();
+    if (languageExplicit) {
+      await setSetting('language', chosenLanguage);
+      useSettingsStore.getState().setLanguage(chosenLanguage, false);
+    } else {
+      const savedLanguage = await getSetting('language');
+      if (isAppLanguage(savedLanguage)) {
+        await applySavedLanguage(savedLanguage, false);
+      } else if (isAppLanguage(i18n.language)) {
+        useSettingsStore.getState().setLanguage(i18n.language, false);
+      }
     }
   } catch {
     if (isAppLanguage(i18n.language)) {
-      useSettingsStore.getState().setLanguage(i18n.language);
+      useSettingsStore.getState().setLanguage(i18n.language, false);
     }
   }
 

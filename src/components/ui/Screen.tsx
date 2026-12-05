@@ -11,9 +11,10 @@ interface ScreenProps {
   children: ReactNode;
   scroll?: boolean;
   width?: 'page' | 'form';
+  topBar?: ReactNode;
 }
 
-export function Screen({ children, scroll = true, width = 'page' }: ScreenProps) {
+export function Screen({ children, scroll = true, width = 'page', topBar }: ScreenProps) {
   const { mode } = useLayoutMode();
   const maxWidth =
     width === 'form'
@@ -33,6 +34,7 @@ export function Screen({ children, scroll = true, width = 'page' }: ScreenProps)
 
   return (
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+      {topBar}
       {scroll ? (
         <ScrollView
           contentContainerStyle={styles.scroll}

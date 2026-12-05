@@ -20,6 +20,7 @@ import {
 import { DomainError } from '@/domain/errors';
 import { questRewardNotice, type QuestRewardNotice } from '@/domain/services/rewardNotice';
 import { settleAchievements } from '@/game/achievements/settleAchievements';
+import { loadMyParties } from '@/game/commands/party';
 import { periodKey } from '@/domain/services/recurrence';
 import { resolveQuestCompletion } from '@/domain/services/questService';
 import { planSystemQuestChanges } from '@/domain/services/systemQuestService';
@@ -163,5 +164,7 @@ export async function completeQuest(questId: string): Promise<QuestRewardNotice>
     outcome.character.level,
   );
   useRewardNoticeStore.getState().show(notice);
+  // Best-effort refresh of party board, streak, badges, and seasonal collection after server trigger.
+  void loadMyParties().catch(() => undefined);
   return notice;
 }

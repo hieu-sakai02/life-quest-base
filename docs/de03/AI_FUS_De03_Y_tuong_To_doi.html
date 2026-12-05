@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AI FUS · Đề 03 LifeQuest · Ý tưởng Tổ Đội</title></head>
+<body>
+<h1>AI FUS · Đề 03 LifeQuest · Ý tưởng "Tổ Đội"</h1>
+<p><i>Đội 08 AI FUS · AI Spin-off Innovation Hackathon 2026 · Bản ngày 03/12/2026 · Xây trên yêu cầu Đề 03 và mã nguồn LifeQuest</i></p>
+
+<h2>1. Tóm tắt</h2>
+<p><b>Tổ Đội là lớp kết nối nhỏ trong LifeQuest: 2–5 người cùng mục tiêu vào chung một tổ đội bằng mã mời, thấy tiến độ rút gọn của nhau mỗi ngày, cùng theo đuổi một thử thách tuần và so hạng nhẹ nhàng trong nhóm. Mỗi ngày có mặt được nhận một vật phẩm của mùa (theo dịp lễ của tháng), có vật phẩm chỉ mở được khi cả tổ đội cùng có mặt. Không chat, không bảng tin, không ai đọc được save của người khác.</b></p>
+<p>Câu giá trị: <i>"Có người cùng mục tiêu nhìn thấy, bạn sẽ không bỏ cuộc trong im lặng."</i></p>
+<p>"Tổ đội" (party) là khái niệm quen thuộc của game nhập vai, nên tính năng hợp tự nhiên với LifeQuest mà không phải thêm một game mới.</p>
+
+<h2>2. Vấn đề và bằng chứng</h2>
+<ul>
+<li><b>LifeQuest hiện chỉ chơi một mình.</b> Mỗi tài khoản một nhân vật; mọi hành động đều cá nhân. Không ai chứng kiến tiến độ nên người chơi bỏ cuộc trong im lặng.</li>
+<li><b>Giữ chân thấp:</b> ngày 1 là 42%, ngày 7 là 21%, ngày 30 là 9% (số liệu đề, 4 tháng beta).</li>
+<li><b>Có bạn thì giữ chân tốt hơn:</b> 64% trong 120 người khảo sát nói "có bạn cùng làm thì dễ duy trì". Nhóm thử thủ công qua Messenger (5 nhóm × 4 người) giữ chân sau 14 ngày 38%, người dùng lẻ 17%.</li>
+<li><b>Nhưng không muốn mạng xã hội:</b> người dùng muốn nhóm 3–6 người; mạng xã hội đầy đủ làm loãng tập trung (bối cảnh đề và phát biểu của founder trong webinar 02/12).</li>
+<li><b>Có nhu cầu trả tiền theo nhóm:</b> 3 CLB/lớp kỹ năng (20–30 người/nhóm) đã hỏi về gói dùng chung.</li>
+</ul>
+
+<h2>3. Người dùng mục tiêu</h2>
+<table border="1" cellpadding="6">
+<tr><th>Nhóm</th><th>Là ai</th><th>Cần gì</th></tr>
+<tr><td>Chính</td><td>Sinh viên 18–24 tuổi (70% người dùng hiện tại), học hoặc tập cùng 2–5 người bạn, ví dụ nhóm ôn IELTS, nhóm chạy bộ</td><td>Thấy bạn mình có đang làm không, được bạn nhắc khi lười, không phải đăng bài</td></tr>
+<tr><td>Trả tiền theo nhóm</td><td>CLB, lớp kỹ năng, coach (20–30 người)</td><td>Biết học viên có duy trì không, tạo động lực cho cả lớp</td></tr>
+</table>
+
+<h2>4. Giải pháp: 3 tính năng chính</h2>
+<h3>4.1 Kết nối bằng mã mời</h3>
+<ul>
+<li>Tạo tổ đội: đặt tên, chọn <b>mục tiêu chung</b> là một trong 9 nhóm quest có sẵn của LifeQuest (Học tập, Thể chất, Sức khỏe, Tinh thần, Công việc, Xã hội, Sáng tạo, Khám phá, Nhà cửa) hoặc "Tất cả".</li>
+<li>Hệ thống sinh <b>mã 8 ký tự</b> (hết hạn sau 7 ngày, tối đa 10 lượt) kèm <b>QR</b>. Người dùng tự gửi qua Zalo/Messenger bằng nút chia sẻ của điện thoại; app không đọc danh bạ, không tự gửi tin.</li>
+<li>Người được mời nhập mã hoặc quét QR, đặt <b>biệt danh riêng cho tổ đội</b> (không lộ email, tên thật).</li>
+<li>Mỗi người thấy <b>số người mình đã mời</b> vào tổ đội (điểm cộng của đề).</li>
+</ul>
+
+<h3>4.2 Bảng tiến độ tổ đội</h3>
+<p>Mỗi thành viên hiện một dòng, chỉ gồm số đã gộp:</p>
+<table border="1" cellpadding="6">
+<tr><th>Bạn bè thấy</th><th>Bạn bè không bao giờ thấy</th></tr>
+<tr><td>
+<ul>
+<li>Biệt danh, class và cấp nhân vật</li>
+<li>Hôm nay: số quest đã xong thuộc mục tiêu chung; đã "có mặt" hôm nay chưa</li>
+<li>Tuần này: số ngày hoạt động, số quest đã xong</li>
+<li>Chuỗi ngày liên tiếp</li>
+</ul>
+</td><td>
+<ul>
+<li>Tên, mô tả, nội dung quest</li>
+<li>Gold, kho đồ, trang bị, kỹ năng</li>
+<li>Giờ giấc chi tiết, lịch hoạt động</li>
+<li>Email, tên thật</li>
+</ul>
+</td></tr>
+</table>
+<ul>
+<li><b>Công tắc chia sẻ</b> (điểm cộng của đề): người chơi tự bật/tắt từng nhóm thông tin: hôm nay, tuần này, cấp và class, chuỗi ngày. Trường bị tắt hiện là "ẩn".</li>
+<li><b>Tương tác nhẹ, không phải chat:</b>
+  <ul>
+  <li><b>Cổ vũ</b>: bấm 1 trong 3 biểu tượng có sẵn khi bạn vừa xong quest.</li>
+  <li><b>Nhắc nhẹ</b>: với người chưa "có mặt" hôm nay, gửi câu soạn sẵn "Tổ đội đang chờ bạn hôm nay". Mỗi người nhắc mỗi người tối đa 1 lần/ngày, người nhận tắt được.</li>
+  </ul></li>
+<li>Bảng tự cập nhật ngay khi có người xong quest (Realtime), không cần tải lại.</li>
+<li><b>Chụp ảnh khoảnh khắc (tùy chọn):</b> khi hoàn thành quest, người chơi có thể chụp 1 ảnh khoảnh khắc bằng camera (trên web thì chọn ảnh). Ảnh hiện cạnh dòng của người đó trong ngày, chỉ thành viên tổ đội xem, không bình luận, không dòng thời gian. Founder đã xác nhận việc lưu ảnh không bị tính là tính năng story. Ảnh chỉ để bạn bè bấm Cổ vũ, không dùng để chấm điểm.</li>
+</ul>
+
+<h3>4.3 Xếp hạng, thử thách tuần và bộ sưu tập mùa</h3>
+<ul>
+<li><b>Xếp hạng tuần</b> (Thứ Hai–Chủ nhật, giờ Việt Nam) trong tổ đội, xếp theo <b>số ngày hoạt động</b>, hòa thì theo số quest đã xong. Xếp theo ngày để thưởng sự đều đặn, tránh người "cày" 20 quest một tối; trong nhóm nhỏ, người đứng sau chỉ cần thêm 1 ngày là đuổi kịp.</li>
+<li><b>Thử thách tuần</b> (điểm cộng của đề): chủ tổ đội đặt mục tiêu chung, ví dụ "cả đội 25 quest Học tập tuần này". Thanh tiến độ chung; mỗi người góp tính tối đa 1/3 mục tiêu để cả đội phải cùng làm.</li>
+<li>Đạt thử thách: cả tổ đội nhận <b>huy hiệu tuần</b> hiện trên bảng và trong trang tiến độ. Huy hiệu ghi phía máy chủ nên không giả được.</li>
+<li><b>Thử thách theo dịp</b> (ngoài lễ hội): app gợi ý sẵn thử thách tuần hợp với thời điểm trong năm, chủ tổ đội bấm 1 lần là dùng. Ví dụ: <b>Mùa thi</b> (tháng 12–1 và 5–6: "cả đội 20 quest Học tập, mỗi người ôn ít nhất 4 ngày"), <b>Khai giảng</b> (tháng 9: "mỗi người lập 3 quest học tập lặp hằng ngày"), <b>Năm mới</b> (đầu tháng 1: "mỗi người giữ chuỗi 7 ngày"). Đạt thử thách theo dịp nhận huy hiệu riêng của dịp đó. Danh sách dịp nằm trong một bảng cấu hình phía máy chủ, thêm dịp mới không cần ra bản app mới.</li>
+</ul>
+<p><b>Bộ sưu tập mùa: lý do mở app mỗi ngày</b></p>
+<ul>
+<li><b>Mỗi tháng là một mùa</b> gắn với một dịp: tháng 12 Giáng sinh, tháng 1 Tết dương lịch, tháng 2 Tết Nguyên đán, tháng 3 Quốc tế Phụ nữ... Mỗi mùa có bộ 10–15 vật phẩm trang trí riêng.</li>
+<li><b>Có mặt mỗi ngày</b> (xong ít nhất 1 quest thuộc mục tiêu tổ đội) nhận 1 vật phẩm mùa.</li>
+<li><b>Vật phẩm "Đồng lòng"</b> chỉ rơi vào ngày <b>cả tổ đội</b> cùng có mặt; <b>vật phẩm tuần</b> rơi khi tổ đội đạt thử thách tuần. Đây là chỗ sưu tập gắn với tương tác: muốn đủ bộ phải kéo cả đội cùng làm.</li>
+<li>Vật phẩm là đồ trang trí (khung avatar, huy hiệu, hình nền thẻ tổ đội), <b>không cộng chỉ số, không đổi gold</b>, nên không ảnh hưởng luật game và cân bằng của LifeQuest. Hết mùa, bộ sưu tập được giữ lại như kỷ niệm.</li>
+<li><b>Chuỗi ngày và khôi phục chuỗi:</b> mỗi mùa có 1 lượt khôi phục chuỗi; cứ giữ được chuỗi 7 ngày thì thêm 1 lượt, tối đa 3 lượt/mùa. Chuỗi càng dài, càng nhiều lượt cứu.</li>
+<li><b>Bạn giữ chuỗi giúp:</b> hết lượt khôi phục thì một bạn trong tổ đội có thể "bảo lãnh" bằng cách làm thêm 1 quest, mỗi mùa 1 lần cho mỗi người.</li>
+</ul>
+
+<h2>5. Luồng người dùng</h2>
+<ol>
+<li>A mở Home, thấy thẻ "Tổ đội" → Tạo tổ đội "IELTS 6.5", mục tiêu Học tập → bấm Mời, gửi mã qua Zalo.</li>
+<li>B nhập mã, đặt biệt danh → cả hai thấy nhau trên bảng.</li>
+<li>A làm quest Học tập như bình thường trong LifeQuest → trên máy B, dòng của A tăng số và thanh thử thách tuần nhích lên ngay.</li>
+<li>A chụp ảnh khoảnh khắc và nhận vật phẩm Giáng sinh của ngày; B bấm Cổ vũ.</li>
+<li>Tối đó C, thành viên thứ ba, chưa làm gì → A bấm Nhắc nhẹ. C xong quest → cả đội cùng có mặt, mỗi người nhận vật phẩm "Đồng lòng".</li>
+<li>Chủ nhật, cả đội đạt 25 quest → nhận huy hiệu tuần và vật phẩm tuần; bảng xếp hạng chốt tuần.</li>
+</ol>
+
+<h2>6. Bám đề</h2>
+<table border="1" cellpadding="6">
+<tr><th>Checklist MVP của đề</th><th>Tổ Đội đáp ứng</th></tr>
+<tr><td>Hai account demo kết nối thành công</td><td>Mã mời / QR</td></tr>
+<tr><td>A hoàn thành quest → B thấy cập nhật tiến độ được phép</td><td>Bảng tiến độ cập nhật tức thì qua Realtime, chỉ số đã gộp</td></tr>
+<tr><td>Bảng xếp hạng tuần cập nhật sau hành động</td><td>Hạng tính lại mỗi lần đọc, không lưu sẵn nên không lệch</td></tr>
+<tr><td>Account ngoài nhóm không đọc được dữ liệu riêng tư</td><td>RLS trên mọi bảng mới, RPC kiểm thành viên, bộ test tự động</td></tr>
+<tr><td>Điểm cộng: thử thách nhóm theo tuần</td><td>Mục 4.3</td></tr>
+<tr><td>Điểm cộng: tự chọn trường dữ liệu chia sẻ</td><td>Công tắc chia sẻ, mục 4.2</td></tr>
+<tr><td>Điểm cộng: mã mời đếm số người được mời</td><td>Mục 4.1</td></tr>
+</table>
+<p><b>Không làm</b> (đúng phạm vi đề): chat realtime, story, feed; theo dõi vị trí; chia sẻ toàn bộ inventory; PvP; bắt buộc import danh bạ.</p>
+
+<h2>7. Gắn vào LifeQuest</h2>
+<p>Làm trực tiếp trên repo LifeQuest, cùng project Supabase, theo đúng quy ước của repo (Screen → command → domain service → repository → Zustand; Zod ở ranh giới dữ liệu; chữ hiển thị trong <code>src/locales</code>).</p>
+<table border="1" cellpadding="6">
+<tr><th>Dùng lại từ LifeQuest</th><th>Thêm mới</th></tr>
+<tr><td>
+<ul>
+<li>Supabase Auth và <code>auth.uid()</code></li>
+<li>Bảng <code>quest_completions</code>: mỗi lần hoàn thành quest đã ghi 1 dòng kèm <code>category</code></li>
+<li>9 category quest</li>
+<li>Class, cấp, avatar nhân vật</li>
+<li>Bộ UI, theme dark fantasy, i18n en/vi</li>
+<li>Bố cục mobile (tab bar) và desktop (sidebar)</li>
+</ul>
+</td><td>
+<ul>
+<li><b>Trigger</b> trên <code>quest_completions</code> ghi nhật ký tiến độ rút gọn phía máy chủ, nên luồng <code>completeQuest</code> gần như không phải sửa</li>
+<li>Bảng: tổ đội, thành viên, mã mời, công tắc chia sẻ, nhật ký tiến độ, thử thách tuần, cổ vũ/nhắc, danh mục vật phẩm mùa, danh mục thử thách theo dịp, bộ sưu tập, chuỗi và lượt khôi phục, sự kiện đo chỉ số</li>
+<li>Ảnh khoảnh khắc: Supabase Storage, thư mục theo tổ đội, policy chỉ cho thành viên đọc, tự xóa sau 7 ngày</li>
+<li>Vật phẩm mùa vẽ bằng bộ icon có sẵn của repo (<code>@expo/vector-icons</code>) và màu theo mùa, không cần vẽ hình mới</li>
+<li>RPC <code>SECURITY DEFINER</code> cho mọi thao tác; bật RLS, thu hồi quyền mặc định</li>
+<li>Kênh Realtime chỉ phát tín hiệu "tổ đội X vừa đổi"</li>
+<li>Màn hình: Tổ đội, Tạo, Vào bằng mã/QR, Công tắc chia sẻ; thẻ trên Home; mục trên sidebar</li>
+<li>Cập nhật <code>PRODUCT_SPEC.md</code>, <code>GAME_RULES.md</code></li>
+</ul>
+</td></tr>
+</table>
+<p><b>Bảo mật:</b> không có policy nào cho người khác đọc bảng save gốc; bạn bè chỉ đọc số đã gộp qua RPC; người ngoài tổ đội bị từ chối ở mọi bảng và mọi RPC; mỗi quest tính 1 lần mỗi kỳ, tối đa 10 lần/ngày, thời điểm hoàn thành không lệch giờ máy chủ quá 10 phút; không commit khóa bí mật; không đưa dữ liệu cá nhân lên LLM.</p>
+
+<h2>8. Kinh doanh</h2>
+<p><b>Câu hỏi của đề: có nên giới hạn nhóm party và trả phí để mở rộng?</b> Có giới hạn, nhưng phần kết nối cốt lõi luôn miễn phí, vì chính nó tạo ra giữ chân và lời mời.</p>
+<table border="1" cellpadding="6">
+<tr><th>Gói</th><th>Giá (số liệu đề)</th><th>Tổ Đội</th></tr>
+<tr><td>Miễn phí</td><td>0đ</td><td>1 tổ đội, tối đa 5 người, đủ 3 tính năng chính</td></tr>
+<tr><td>LifeQuest Plus</td><td>49.000đ/tháng hoặc 399.000đ/năm</td><td>Tối đa 3 tổ đội, tổ đội đến 8 người, lịch sử xếp hạng; thêm 2 lượt khôi phục chuỗi mỗi mùa; mua lại vật phẩm của mùa đã qua; quay video khoảnh khắc ngắn (tối đa 15 giây) thay cho ảnh</td></tr>
+<tr><td>Gói nhóm CLB / lớp / coach</td><td>25.000đ/người/tháng, tối thiểu 10 người</td><td>Tổ đội đến 30 người hoặc chia nhiều tổ đội nhỏ; coach đặt thử thách tuần cho cả lớp; vật phẩm riêng mang logo CLB; báo cáo mức tham gia (chỉ khi học viên bật chia sẻ)</td></tr>
+</table>
+<p><b>Ví dụ tính từ số liệu đề:</b> nếu chốt được 3 CLB đã hỏi, mỗi CLB 25 người: 3 × 25 × 25.000đ = <b>1.875.000đ/tháng</b>, trừ phí cổng thanh toán web ~2% còn khoảng 1.837.500đ. Con số này đã vượt chi phí hạ tầng hiện tại khoảng 1.320.000đ/tháng (Supabase Pro ~650.000đ, Vercel Pro ~520.000đ, tên miền + email ~150.000đ). Doanh thu 3–6 tháng, chi phí trên mỗi người dùng và điểm hòa vốn được tính đầy đủ trong hồ sơ.</p>
+<p><b>Chi phí ảnh và video:</b> ảnh nén nhỏ và tự xóa sau 7 ngày nên dung lượng thấp; video tốn lưu trữ và băng thông nhiều nhất nên chỉ có trong gói Plus, có giới hạn độ dài, để người trả tiền gánh chi phí đó.</p>
+<p><b>Lợi thế khi làm trên LifeQuest thay vì app mới:</b> đã có sẵn người dùng (1.150 MAU), nhân vật, quest và cloud save; Tổ Đội chỉ thêm lớp kết nối, chi phí hạ tầng gần như không tăng.</p>
+
+<h2>9. Truyền thông</h2>
+<ul>
+<li><b>Thông điệp:</b> "Rủ 2 người bạn cùng mục tiêu. Có người nhìn thấy, bạn sẽ không bỏ cuộc."</li>
+<li><b>Câu hỏi của đề: làm sao mỗi người mời thêm 2–3 bạn?</b> Tổ đội chỉ có ý nghĩa khi có bạn; thử thách tuần dễ đạt hơn khi đủ người; mã mời có câu soạn sẵn và QR; mỗi người thấy số bạn mình đã mời.</li>
+<li><b>Câu hỏi của đề: tiếp cận CLB, lớp, coach thế nào?</b> Làm việc trực tiếp với 3 CLB đã hỏi, tặng 1 tháng dùng thử gói nhóm, đổi lại số liệu tham gia và lời nhận xét làm bằng chứng bán cho CLB khác.</li>
+<li><b>Kênh:</b> nhóm Facebook sinh viên và giới thiệu (đang mang về 55% người dùng, gần như không tốn tiền); TikTok không trả tiền (30%).</li>
+<li><b>CAC:</b> quảng cáo thử của LifeQuest tốn 8.000–15.000đ/lượt cài và 120.000–200.000đ để có 1 người trả phí. Lời mời trong tổ đội và kênh CLB gần như không tốn chi phí quảng cáo, nên mục tiêu là kéo CAC xuống dưới mức này.</li>
+<li><b>Lịch theo mùa:</b> mỗi tháng một bộ vật phẩm mới là một đợt nội dung mới cho mạng xã hội ("khoe bộ sưu tập Giáng sinh của tổ đội"), không cần nghĩ chủ đề.</li>
+<li><b>Ra mắt 30 ngày:</b> tuần 1 thử với 3 CLB; tuần 2 mở cho người dùng hiện có kèm lời mời; tuần 3 chiến dịch "rủ bạn cùng mục tiêu" trên nhóm sinh viên; tuần 4 tổng kết số liệu, chào gói nhóm cho CLB mới.</li>
+</ul>
+
+<h2>10. Chỉ số thành công và cách đo</h2>
+<table border="1" cellpadding="6">
+<tr><th>Giả thuyết</th><th>Chỉ số</th><th>Mục tiêu thử</th></tr>
+<tr><td>Có bạn nhìn thấy giúp quay lại app</td><td>% người mở lại app trong 24 giờ sau khi có ít nhất 1 bạn (chỉ số của đề)</td><td>≥ 50%</td></tr>
+<tr><td>Tổ đội giữ chân tốt hơn chơi một mình</td><td>Giữ chân ngày 7 của người trong tổ đội so với người chơi lẻ</td><td>Cao hơn rõ rệt (đề cho mốc 38% so với 17% ở ngày 14)</td></tr>
+<tr><td>Nhắc nhẹ dẫn tới hành động</td><td>% lần được nhắc mà người nhận xong quest trong 24 giờ</td><td>≥ 40%</td></tr>
+<tr><td>Thử thách tuần kéo cả đội cùng làm</td><td>% tổ đội đạt thử thách tuần</td><td>≥ 50%</td></tr>
+<tr><td>Bộ sưu tập mùa tạo thói quen hằng ngày</td><td>% thành viên có mặt từ 5/7 ngày trở lên trong tuần</td><td>≥ 40%</td></tr>
+<tr><td>An toàn dữ liệu</td><td>Số sự cố lộ dữ liệu ngoài phạm vi đã công bố (chỉ số của đề)</td><td>0</td></tr>
+</table>
+<p>Mục tiêu là giả thuyết để thử, chưa có số liệu thật. Mọi chỉ số tính từ bảng sự kiện trong Supabase (tạo tổ đội, vào tổ đội, mở app, xem bảng, cổ vũ, nhắc). Quy mô thử theo giả định của founder: từ 50 người, ví dụ 10–15 tổ đội × 3–6 người.</p>
+
+<h2>11. AI (tùy chọn)</h2>
+<p>Cuối tuần, một Edge Function viết 1–2 câu tổng kết cho tổ đội từ các con số đã gộp (biệt danh thay bằng "Thành viên 1, 2..."). Đầu ra được kiểm bằng Zod: đúng độ dài, không có con số nào khác số đầu vào, không chứa link; sai thì dùng câu mẫu. Không gửi tên quest, email hay dữ liệu cá nhân. Demo không phụ thuộc phần này.</p>
+
+<h2>12. Mở rộng sau hackathon</h2>
+<ul>
+<li>Video khoảnh khắc cho gói Plus.</li>
+<li>Bảng điều khiển cho coach.</li>
+</ul>
+</body></html>

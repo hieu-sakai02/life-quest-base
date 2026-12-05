@@ -4,10 +4,16 @@ import type { AppLanguage } from '@/i18n/languages';
 
 interface SettingsState {
   language: AppLanguage;
-  setLanguage: (language: AppLanguage) => void;
+  languageExplicit: boolean;
+  setLanguage: (language: AppLanguage, explicit?: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>((set) => ({
   language: 'en',
-  setLanguage: (language) => set({ language }),
+  languageExplicit: false,
+  setLanguage: (language, explicit) =>
+    set((state) => ({
+      language,
+      languageExplicit: explicit ?? state.languageExplicit,
+    })),
 }));

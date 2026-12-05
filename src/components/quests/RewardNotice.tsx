@@ -1,16 +1,20 @@
 import { usePathname, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
+import { InlineFeedback } from '@/components/ui/InlineFeedback';
 import { Panel } from '@/components/ui/Panel';
 import { SoftFade } from '@/components/ui/SoftFade';
+import { PartyError } from '@/domain/services/partyService';
 import { questTitle } from '@/features/quests/questText';
+import { captureAndUploadMoment } from '@/game/commands/party';
 import { useLayoutMode } from '@/layout/useLayoutMode';
 import { formatNumber } from '@/lib/format';
+import { usePartyStore } from '@/stores/partyStore';
 import { useRewardNoticeStore } from '@/stores/rewardNoticeStore';
 import { colors, spacing } from '@/theme';
 
@@ -24,13 +28,29 @@ export function RewardNotice() {
   const { isMobile } = useLayoutMode();
   const notice = useRewardNoticeStore((state) => state.notice);
   const dismiss = useRewardNoticeStore((state) => state.dismiss);
+  const parties = usePartyStore((state) => state.parties);
+  const activePartyId = usePartyStore((state) => state.activePartyId);
+
   const [ready, setReady] = useState(false);
+  const [uploadingMoment, setUploadingMoment] = useState(false);
+  const [momentDone, setMomentDone] = useState(false);
+  const [momentFeedback, setMomentFeedback] = useState<{
+    tone: 'success' | 'danger';
+    text: string;
+  } | null>(null);
+
   useEffect(() => {
     if (!notice) {
       setReady(false);
+      setUploadingMoment(false);
+      setMomentDone(false);
+      setMomentFeedback(null);
       return;
     }
     setReady(false);
+    setUploadingMoment(false);
+    setMomentDone(false);
+    setMomentFeedback(null);
     const timer = setTimeout(() => {
       setReady(true);
     }, READABLE_DELAY_MS);
@@ -38,6 +58,21 @@ export function RewardNotice() {
       clearTimeout(timer);
     };
   }, [notice]);
+
+  const matchingParty = useMemo(() => {
+    if (!notice || notice.source !== 'quest') {
+      return null;
+    }
+    const questCategory = notice.quest.category;
+    const eligible = parties.filter(
+      (party) => party.goalCategory === null || party.goalCategory === questCategory,
+    );
+    return (
+      eligible.find((party) => party.id === activePartyId) ??
+      eligible[0] ??
+      null
+    );
+  }, [notice, parties, activePartyId]);
 
   if (!notice || pathname.startsWith('/onboarding')) {
     return null;
@@ -49,6 +84,33 @@ export function RewardNotice() {
     notice.levelsGained > 1
       ? t('character.levelUpMany', { count: formatNumber(notice.levelsGained), points })
       : t('character.levelUpSingle', { points });
+
+  const handleCaptureMoment = async (mode: 'camera' | 'library') => {
+    if (!matchingParty) {
+      return;
+    }
+    setUploadingMoment(true);
+    setMomentFeedback(null);
+    try {
+      const uploaded = await captureAndUploadMoment(matchingParty.id, mode);
+      if (uploaded) {
+        setMomentDone(true);
+        setMomentFeedback({
+          tone: 'success',
+          text: t('party.moments.uploadedForParty', { name: matchingParty.name }),
+        });
+      }
+    } catch (err: unknown) {
+      // Moment upload errors NEVER block or revert quest completion.
+      if (err instanceof PartyError) {
+        setMomentFeedback({ tone: 'danger', text: t(`party.errors.${err.code}`) });
+      } else {
+        setMomentFeedback({ tone: 'danger', text: t('party.errors.moment_upload_failed') });
+      }
+    } finally {
+      setUploadingMoment(false);
+    }
+  };
 
   return (
     <View style={styles.overlay} accessibilityViewIsModal>
@@ -116,6 +178,46 @@ export function RewardNotice() {
             <View style={styles.level}>
               <AppText variant="label">{t('character.levelUpTitle', { level: formatNumber(notice.level) })}</AppText>
               <AppText variant="caption">{levelMessage}</AppText>
+            </View>
+          ) : null}
+          {matchingParty ? (
+            <View style={styles.momentSection}>
+              <AppText variant="label">{t('party.moments.optionalLabel')}</AppText>
+              <AppText variant="caption" color={colors.parchmentDim}>
+                {t('party.moments.optionalHint', { name: matchingParty.name })}
+              </AppText>
+              <InlineFeedback
+                message={momentFeedback?.text ?? null}
+                tone={momentFeedback?.tone ?? 'success'}
+              />
+              {!momentDone ? (
+                <View style={styles.momentActions}>
+                  <Button
+                    tone="secondary"
+                    disabled={uploadingMoment}
+                    label={
+                      uploadingMoment
+                        ? t('party.moments.uploading')
+                        : Platform.OS === 'web'
+                          ? t('party.moments.choosePhoto')
+                          : t('party.moments.takePhoto')
+                    }
+                    onPress={() => {
+                      void handleCaptureMoment(Platform.OS === 'web' ? 'library' : 'camera');
+                    }}
+                  />
+                  {Platform.OS !== 'web' ? (
+                    <Button
+                      tone="secondary"
+                      disabled={uploadingMoment}
+                      label={t('party.moments.choosePhoto')}
+                      onPress={() => {
+                        void handleCaptureMoment('library');
+                      }}
+                    />
+                  ) : null}
+                </View>
+              ) : null}
             </View>
           ) : null}
           <View style={styles.actions}>
@@ -211,6 +313,17 @@ const styles = StyleSheet.create({
   },
   level: {
     gap: spacing.xs,
+  },
+  momentSection: {
+    gap: spacing.xs,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    paddingTop: spacing.sm,
+  },
+  momentActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
   },
   actions: {
     gap: spacing.sm,

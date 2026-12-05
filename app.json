@@ -41,7 +41,20 @@
         }
       ],
       "expo-status-bar",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow LifeQuest to use your camera to scan party QR codes and capture optional quest moments."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow LifeQuest to capture optional moment photos for your party.",
+          "photosPermission": "Allow LifeQuest to pick a moment photo to share with your party."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

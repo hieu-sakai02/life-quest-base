@@ -81,14 +81,20 @@ export async function listItems(): Promise<Item[]> {
 }
 
 export async function getInventory(playerId: string): Promise<PlayerInventory> {
-  const { data: equipmentRow, error: equipmentError } = await supabase
+  let { data: equipmentRow, error: equipmentError } = await supabase
     .from('equipment')
     .select('player_id, weapon_item_id, armor_item_id, accessory_item_id')
     .eq('player_id', playerId)
     .maybeSingle();
   throwIfError(equipmentError, 'Could not load equipment.');
   if (!equipmentRow) {
-    throw new PersistenceError('No equipment save exists.');
+    await insertEmptyEquipment(playerId);
+    equipmentRow = {
+      player_id: playerId,
+      weapon_item_id: null,
+      armor_item_id: null,
+      accessory_item_id: null,
+    };
   }
 
   const { data: entryRows, error: entryError } = await supabase
@@ -106,12 +112,15 @@ export async function getInventory(playerId: string): Promise<PlayerInventory> {
 }
 
 export async function insertEmptyEquipment(playerId: string): Promise<void> {
-  const { error } = await supabase.from('equipment').insert({
-    player_id: playerId,
-    weapon_item_id: null,
-    armor_item_id: null,
-    accessory_item_id: null,
-  });
+  const { error } = await supabase.from('equipment').upsert(
+    {
+      player_id: playerId,
+      weapon_item_id: null,
+      armor_item_id: null,
+      accessory_item_id: null,
+    },
+    { onConflict: 'player_id', ignoreDuplicates: true },
+  );
   throwIfError(error, 'Could not create equipment.');
 }
 

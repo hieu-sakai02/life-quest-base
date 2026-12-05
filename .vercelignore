@@ -1,0 +1,20 @@
+# Files Vercel CLI should not upload (it does not read .gitignore).
+# Supabase public config comes from the Vercel project's env vars instead of .env.
+.env
+.env*.local
+# A leading slash limits a pattern to the project root (src/data/supabase must stay).
+/node_modules
+/dist
+/web-build
+/.expo
+/.vercel
+/docs
+/supabase
+/scripts
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem

@@ -18,6 +18,8 @@ import {
 import { AppText } from '@/components/ui/AppText';
 import { experienceToAdvance } from '@/domain/services/levelService';
 import { ActivityOverview } from '@/features/home/ActivityOverview';
+import { PartyCard } from '@/features/home/PartyCard';
+import { loadMyParties, recordPartyEvent } from '@/game/commands/party';
 import { QuestCard } from '@/features/quests/QuestCard';
 import { assignSystemQuests } from '@/game/commands/assignSystemQuests';
 import { questEntries } from '@/domain/services/questService';
@@ -38,6 +40,8 @@ export function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       assignSystemQuests().catch(() => undefined);
+      loadMyParties().catch(() => undefined);
+      void recordPartyEvent('app_open');
     }, []),
   );
 
@@ -141,6 +145,7 @@ export function HomeScreen() {
         main={
           <>
             {identity}
+            <PartyCard />
             <ActivityOverview />
             {questLog}
           </>

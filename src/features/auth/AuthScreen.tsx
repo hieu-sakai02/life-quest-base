@@ -8,13 +8,15 @@ import { Panel } from '@/components/ui/Panel';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { supabase } from '@/data/supabase/client';
-import { LanguagePicker } from '@/features/settings/LanguagePicker';
-import { colors, spacing } from '@/theme';
+import { LanguageToggleLink } from '@/features/settings/LanguageToggleLink';
+import { useLayoutMode } from '@/layout/useLayoutMode';
+import { colors, layout, spacing } from '@/theme';
 
 type Mode = 'signIn' | 'signUp';
 
 export function AuthScreen({ onAuthenticated }: { onAuthenticated: () => void }) {
   const { t } = useTranslation();
+  const { mode: layoutMode } = useLayoutMode();
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -88,7 +90,14 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: () => void })
   };
 
   return (
-    <Screen width="form">
+    <Screen
+      width="form"
+      topBar={
+        <View style={[styles.topBar, layoutMode === 'mobile' ? styles.topBarMobile : null]}>
+          <LanguageToggleLink />
+        </View>
+      }
+    >
       <View style={styles.hero}>
         <AppText variant="display">LifeQuest</AppText>
         <AppText variant="body" color={colors.parchment}>
@@ -97,7 +106,6 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: () => void })
       </View>
 
       <Panel>
-        <LanguagePicker />
         <TextField
           autoCapitalize="none"
           keyboardType="email-address"
@@ -145,6 +153,16 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: () => void })
 }
 
 const styles = StyleSheet.create({
+  topBar: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: layout.screenPadding,
+    paddingTop: spacing.md,
+  },
+  topBarMobile: {
+    paddingHorizontal: spacing.lg,
+  },
   hero: {
     gap: spacing.sm,
     marginBottom: spacing.lg,

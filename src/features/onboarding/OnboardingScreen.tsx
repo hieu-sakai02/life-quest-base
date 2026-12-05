@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,10 +14,10 @@ import { CHARACTER_CLASSES } from '@/domain/catalog/classes';
 import { DomainError } from '@/domain/errors';
 import { CLASS_PRIMARY_STAT_BONUS } from '@/domain/rules';
 import { validateCharacterName } from '@/domain/services/characterService';
+import { extractInviteCode } from '@/domain/services/partyService';
 import { AVATAR_IDS, type AvatarId, type CharacterClassId } from '@/domain/types';
 import { PersistenceError } from '@/data/errors';
 import { createCharacter } from '@/game/commands/createCharacter';
-import { LanguagePicker } from '@/features/settings/LanguagePicker';
 import { useLayoutMode } from '@/layout/useLayoutMode';
 import { useSessionStore } from '@/stores/sessionStore';
 import { colors, spacing } from '@/theme';
@@ -44,6 +44,9 @@ const AVATAR_ICONS = {
 export function OnboardingScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const params = useLocalSearchParams<{ inviteCode?: string | string[] }>();
+  const rawInviteCode = Array.isArray(params.inviteCode) ? params.inviteCode[0] : params.inviteCode;
+  const pendingInviteCode = rawInviteCode ? extractInviteCode(rawInviteCode) : '';
   const { mode } = useLayoutMode();
   const needsOnboarding = useSessionStore((state) => state.needsOnboarding);
   const [step, setStep] = useState<Step>('welcome');
@@ -56,8 +59,12 @@ export function OnboardingScreen() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const postOnboardingHref = pendingInviteCode
+    ? ({ pathname: '/party/join', params: { code: pendingInviteCode } } as const)
+    : ('/' as const);
+
   if (!needsOnboarding) {
-    return <Redirect href="/" />;
+    return <Redirect href={postOnboardingHref} />;
   }
 
   const stepIndex = STEPS.indexOf(step);
@@ -97,7 +104,7 @@ export function OnboardingScreen() {
     setSubmitError(null);
     createCharacter({ name, classId, avatarId })
       .then(() => {
-        router.replace('/');
+        router.replace(postOnboardingHref);
       })
       .catch((error: unknown) => {
         if (error instanceof DomainError) {
@@ -138,7 +145,6 @@ export function OnboardingScreen() {
         <Panel>
           <AppText variant="title">{t('onboarding.welcomeTitle')}</AppText>
           <AppText variant="body">{t('onboarding.welcomeBody')}</AppText>
-          <LanguagePicker />
         </Panel>
       ) : null}
 
@@ -229,6 +235,9 @@ export function OnboardingScreen() {
                   <AppText variant="caption">
                     {t('onboarding.startingSkill')}: {t(`classes.${entry.id}.skillName`)}
                   </AppText>
+                  <AppText variant="caption" color={colors.goldBright}>
+                    {t('onboarding.xpFocus')}: {t(`classes.${entry.id}.xpFocus`)}
+                  </AppText>
                 </Pressable>
               );
             })}
@@ -257,6 +266,9 @@ export function OnboardingScreen() {
               <AppText variant="caption">
                 {t(`classes.${selectedClass.id}.skillName`)} —{' '}
                 {t(`classes.${selectedClass.id}.skillDescription`)}
+              </AppText>
+              <AppText variant="caption" color={colors.goldBright}>
+                {t('onboarding.xpFocus')}: {t(`classes.${selectedClass.id}.xpFocus`)}
               </AppText>
             </View>
           </View>

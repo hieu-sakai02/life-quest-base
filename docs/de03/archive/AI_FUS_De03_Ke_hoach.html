@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AI FUS · Đề 03 LifeQuest · Kế hoạch thực hiện</title></head>
+<body>
+<h1>AI FUS · Đề 03 LifeQuest · Kế hoạch thực hiện "Mùa Đồng Hành"</h1>
+<p><i>Đội 08 AI FUS · Bản ngày 03/12/2026 · Đọc kèm file "Ý tưởng Mùa Đồng Hành"</i></p>
+
+<h2>1. Mốc thời gian</h2>
+<table border="1" cellpadding="6">
+<tr><th>Mốc</th><th>Thời điểm</th><th>Phải có</th></tr>
+<tr><td>Chốt ý tưởng</td><td>Tối 03/12</td><td>Cả đội đồng ý ý tưởng và phạm vi MVP ở mục 2</td></tr>
+<tr><td>Hỏi founder</td><td>Sáng 04/12 (founder trả lời trong giờ hành chính)</td><td>Gửi 3 câu hỏi ở mục 8</td></tr>
+<tr><td>Backend xong</td><td>Trưa 04/12</td><td>Migration + test RLS qua hết, đã chạy trên Supabase</td></tr>
+<tr><td>Luồng demo chạy được</td><td>Tối 04/12</td><td>Hai máy: A giữ lời, ổ khóa sáng trên máy B</td></tr>
+<tr><td><b>Nộp hồ sơ Chặng 1</b></td><td><b>Trước 12:00 thứ Bảy 05/12</b></td><td>File PDF 16:9 tên <code>08_AI FUS.pdf</code></td></tr>
+<tr><td>Demo hoàn chỉnh</td><td>Tối 05/12</td><td>Dữ liệu demo đã nạp, video dự phòng, deck pitch 10 phút</td></tr>
+<tr><td>Ngày thi</td><td>06/12, check-in 12:30</td><td>2 máy tính có demo, sạc, đầu chuyển HDMI</td></tr>
+</table>
+
+<h2>2. Phạm vi</h2>
+<table border="1" cellpadding="6">
+<tr><th>MVP (bắt buộc có trước ngày thi)</th><th>Làm nếu còn thời gian</th><th>Chỉ nêu trong slide</th></tr>
+<tr><td>
+<ul>
+<li>Tạo tổ đội theo mục tiêu, mời bằng mã và QR</li>
+<li>Lời hứa buổi sáng</li>
+<li>Căn phòng: ổ khóa mỗi người, sang phòng khi đủ</li>
+<li>Gõ cửa, Gánh hộ</li>
+<li>Bảng xếp hạng tuần trong tổ đội</li>
+<li>Công tắc chia sẻ</li>
+<li>Cập nhật tức thời qua Realtime</li>
+<li>RLS + test, sự kiện đo chỉ số</li>
+<li>Chủ đề mùa Giáng sinh: 1 hình phòng + 1 vật phẩm mùa</li>
+</ul>
+</td><td>
+<ul>
+<li>Cổ vũ</li>
+<li>Cứu chuỗi có bảo lãnh</li>
+<li>Hoạt cảnh mở cửa</li>
+</ul>
+</td><td>
+<ul>
+<li>Ảnh làm chứng (chờ founder)</li>
+<li>Luật phòng đặc biệt</li>
+<li>Các mùa sau</li>
+<li>Gói CLB, coach đặt luật</li>
+<li>Tóm tắt tuần bằng AI</li>
+</ul>
+</td></tr>
+</table>
+
+<h2>3. Phân công theo mảng</h2>
+<p>Đội 6 người. Mỗi mảng một người chịu trách nhiệm chính; ghi tên vào cột cuối khi chốt.</p>
+<table border="1" cellpadding="6">
+<tr><th>Mảng</th><th>Việc</th><th>Xong khi</th><th>Người</th></tr>
+<tr><td>Backend (1)</td><td>Migration: tổ đội, mã mời, lời hứa, lượt tháp, ổ khóa, gõ cửa, gánh hộ, sự kiện; trigger trên <code>quest_completions</code>; RPC; Realtime; test RLS; dữ liệu demo</td><td>Test qua hết trên PGlite và trên Supabase; có 4 tài khoản demo</td><td></td></tr>
+<tr><td>App (2)</td><td>Màn Tổ đội (tạo, vào bằng mã/QR, chia sẻ mã), màn Căn phòng, Lời hứa buổi sáng, Gõ cửa / Gánh hộ, bảng tuần, công tắc chia sẻ, repository + store + Realtime, i18n en/vi, cập nhật PRODUCT_SPEC và GAME_RULES</td><td>Chạy trọn kịch bản demo trên web và điện thoại</td><td></td></tr>
+<tr><td>Thiết kế (1)</td><td>Hình căn phòng, cửa, ổ khóa; chủ đề Giáng sinh; vật phẩm mùa; ảnh chụp màn hình cho hồ sơ; poster</td><td>Đủ hình cho app và hồ sơ trước 10:00 05/12</td><td></td></tr>
+<tr><td>Kinh doanh (1)</td><td>Gói và giá, doanh thu 3–6 tháng có công thức, chi phí trên mỗi người dùng, điểm hòa vốn, bảng cạnh tranh (tự kiểm giá Habitica, Finch, Todoist, TickTick), Lean Canvas</td><td>Slide Mô hình kinh doanh, Cạnh tranh, PL2 xong</td><td></td></tr>
+<tr><td>Truyền thông + kiểm chứng (1)</td><td>Thông điệp, kênh, CAC, kế hoạch 4 tuần có chỉ số; thử ý tưởng với 5–10 người (sinh viên, thành viên CLB) và ghi validation log</td><td>Slide Ra mắt & truyền thông, Kiểm chứng người dùng, PL3 xong</td><td></td></tr>
+</table>
+<p>Người làm hồ sơ tổng hợp PDF và pitch: chọn 1 trong 6 người, thường là người làm kinh doanh hoặc truyền thông.</p>
+
+<h2>4. Lịch chi tiết</h2>
+<h3>Thứ Sáu 04/12</h3>
+<table border="1" cellpadding="6">
+<tr><th>Giờ</th><th>Backend</th><th>App</th><th>Thiết kế / Kinh doanh / Truyền thông</th></tr>
+<tr><td>08:00–09:00</td><td colspan="3">Họp 15 phút; gửi câu hỏi cho founder; cài repo, chạy được app trên máy mỗi người</td></tr>
+<tr><td>09:00–12:00</td><td>Migration + trigger + test PGlite</td><td>Khung màn Tổ đội, Căn phòng với dữ liệu giả</td><td>Phác hình phòng; số liệu kinh doanh; lập bảng câu hỏi thử ý tưởng</td></tr>
+<tr><td>13:00–17:00</td><td>Chạy migration lên Supabase, nạp dữ liệu demo; hỗ trợ App nối RPC</td><td>Nối RPC thật, Realtime, Lời hứa, Gõ cửa, Gánh hộ</td><td>Hình phòng hoàn chỉnh; bảng cạnh tranh; thử với người dùng đợt 1</td></tr>
+<tr><td>19:00–22:00</td><td colspan="3">Chạy thử kịch bản demo trên 2 máy; sửa lỗi; viết nháp các slide hồ sơ</td></tr>
+</table>
+<h3>Thứ Bảy 05/12</h3>
+<table border="1" cellpadding="6">
+<tr><th>Giờ</th><th>Việc</th></tr>
+<tr><td>07:00–10:00</td><td>Chụp ảnh sản phẩm; hoàn thiện slide; điền PL1–PL4; khai báo AI và mã nguồn mở (thiếu bị trừ 10 điểm)</td></tr>
+<tr><td>10:00–11:30</td><td>Xuất PDF 16:9, xóa slide bìa Phần 3, các slide nhãn đỏ và ô viền đỏ; cả đội soát lại</td></tr>
+<tr><td><b>Trước 12:00</b></td><td><b>Nộp PDF qua form của BTC</b> (xác nhận link trước)</td></tr>
+<tr><td>13:00–18:00</td><td>Sửa lỗi demo; quay video dự phòng ≤ 90 giây; nạp nhiều bộ dữ liệu demo để giám khảo thử nhiều lượt</td></tr>
+<tr><td>19:00–22:00</td><td>Làm deck pitch 10 phút (video demo ≤ 60 giây trong deck); tập pitch, bấm giờ, chia câu hỏi đáp cho nhiều thành viên</td></tr>
+</table>
+<h3>Chủ nhật 06/12</h3>
+<ul>
+<li>12:30 check-in, set-up booth; đăng nhập sẵn tài khoản demo trên 2 máy.</li>
+<li>13:30–14:25 Chặng 2 Demo Expo: AI FUS là phòng thứ 3; 6 phút mỗi đội (3 phút trình bày + demo, 2 phút hỏi, 1 phút góp ý).</li>
+<li>Golden time: sửa nhanh deck theo góp ý.</li>
+<li>14:30–17:05 Chặng 3: AI FUS lên thứ 5; 10 phút trình bày + 5 phút hỏi đáp; không vượt quá 30 giây.</li>
+</ul>
+
+<h2>5. Hồ sơ Chặng 1</h2>
+<table border="1" cellpadding="6">
+<tr><th>Phần</th><th>Nội dung chính</th><th>Mảng</th></tr>
+<tr><td>Bìa</td><td>Mã đội 08, Đề 03, tên sản phẩm "Mùa Đồng Hành", câu giá trị, dự án gốc LifeQuest</td><td>Hồ sơ</td></tr>
+<tr><td>Vấn đề</td><td>Người dùng mục tiêu, thiệt hại, ≥ 3 nguồn bằng chứng có số, 1 chỉ số thành công</td><td>Truyền thông + kiểm chứng</td></tr>
+<tr><td>Giải pháp</td><td>1 câu; 3 tính năng: Lời hứa, Căn phòng, Gõ cửa/Gánh hộ; ảnh sản phẩm</td><td>App + Thiết kế</td></tr>
+<tr><td>Demo trực tiếp</td><td>4 bước có ảnh, QR + link demo, checklist MVP</td><td>App</td></tr>
+<tr><td>Cách hoạt động</td><td>Sơ đồ kiến trúc, phần dùng lại của LifeQuest, bảo mật</td><td>Backend</td></tr>
+<tr><td>Kiểm chứng người dùng</td><td>Đã thử với ai, kết quả, đã đổi gì</td><td>Truyền thông + kiểm chứng</td></tr>
+<tr><td>Mô hình kinh doanh</td><td>Gói, giá, doanh thu 3–6 tháng, chi phí, hòa vốn, trả lời câu hỏi của đề</td><td>Kinh doanh</td></tr>
+<tr><td>Cạnh tranh</td><td>So 2–3 giải pháp + cách làm thủ công</td><td>Kinh doanh</td></tr>
+<tr><td>Ra mắt & truyền thông</td><td>Thông điệp, kênh, CAC, kế hoạch 4 tuần</td><td>Truyền thông</td></tr>
+<tr><td>Đội ngũ</td><td>6 thành viên, bước tiếp theo 3 tháng, đề xuất với founder</td><td>Hồ sơ</td></tr>
+<tr><td>PL1–PL4</td><td>Phiếu prototype, Lean Canvas, Validation log, Khai báo AI & OSS</td><td>Theo mảng tương ứng</td></tr>
+</table>
+
+<h2>6. Kịch bản demo</h2>
+<p>Bốn tài khoản: A (web), B (điện thoại), E (thành viên thứ ba, dữ liệu nạp sẵn), C (người ngoài). Tổ đội đang ở phòng 3, 2/3 ổ khóa đã mở.</p>
+<ol>
+<li>Giám khảo bấm hoàn thành quest đã hứa trên máy A. Trên máy B ổ khóa của A sáng, cửa mở, cả đội sang phòng 4.</li>
+<li>Ở phòng 4, E chưa giữ lời. B bấm Gõ cửa, E nhận thông báo.</li>
+<li>B gánh hộ E: ổ của E sáng kèm dòng "B gánh hộ".</li>
+<li>A tắt công tắc chia sẻ: tên A trên máy B thành "Một thành viên".</li>
+<li>C đăng nhập và thử đọc dữ liệu tổ đội: bị từ chối, không thấy gì.</li>
+</ol>
+
+<h2>7. Rủi ro và dự phòng</h2>
+<table border="1" cellpadding="6">
+<tr><th>Rủi ro</th><th>Dự phòng</th></tr>
+<tr><td>Không kịp làm hết</td><td>Cắt theo thứ tự: Cổ vũ, Cứu chuỗi, hoạt cảnh, chủ đề mùa. Giữ Lời hứa, ổ khóa, Gõ cửa, Gánh hộ</td></tr>
+<tr><td>Mạng hội trường chập chờn</td><td>Video dự phòng; mở sẵn app trên 2 máy; điện thoại phát Wi-Fi</td></tr>
+<tr><td>Bị xem là lấn sang đề RPG</td><td>Pitch mở đầu bằng vấn đề và cơ chế tương tác, tháp chỉ là lớp vỏ</td></tr>
+<tr><td>Chưa được chạy migration lên project dùng chung</td><td>Dùng project Supabase riêng, đổi <code>.env</code>; nói rõ trong PL1</td></tr>
+<tr><td>Lộ khóa hoặc dữ liệu</td><td>Không commit <code>.env</code>; chỉ dùng anon key; chạy test RLS trước mỗi lần demo</td></tr>
+<tr><td>Thiếu khai báo AI / mã nguồn mở</td><td>Ghi đủ trong PL4 và <code>THIRD_PARTY.md</code> của repo</td></tr>
+</table>
+
+<h2>8. Câu hỏi gửi founder và BTC</h2>
+<ul>
+<li>Founder: ảnh làm chứng chỉ tổ đội xem, tự xóa sau 7 ngày có bị tính là "story" không?</li>
+<li>Founder: đội được chạy migration lên project Supabase dùng chung không, hay dùng project riêng?</li>
+<li>Founder: được thêm Supabase Storage không?</li>
+<li>BTC: link form nộp hồ sơ chính thức là link nào (đang có 3 link khác nhau)?</li>
+</ul>
+
+<h2>9. Đã có sẵn</h2>
+<ul>
+<li>Báo cáo đề bài, tiêu chí chấm, lịch ngày thi.</li>
+<li>Bản phân tích repo LifeQuest: kiến trúc, schema, điểm gắn tính năng.</li>
+<li>Migration tổ đội, mã mời, bảng tiến độ và bộ test RLS (11/11 nhóm qua trên PGlite) — cần sửa theo cơ chế Lời hứa và Căn phòng.</li>
+</ul>
+</body></html>

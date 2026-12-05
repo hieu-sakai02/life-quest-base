@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AI FUS · Đề 03 LifeQuest · Kế hoạch Tổ Đội</title></head>
+<body>
+<h1>AI FUS · Đề 03 LifeQuest · Kế hoạch thực hiện "Tổ Đội"</h1>
+<p><i>Đội 08 AI FUS · Bản ngày 03/12/2026 · Đọc kèm file "Ý tưởng Tổ Đội"</i></p>
+
+<h2>1. Mốc thời gian</h2>
+<table border="1" cellpadding="6">
+<tr><th>Mốc</th><th>Thời điểm</th><th>Phải có</th></tr>
+<tr><td>Chốt ý tưởng và phân công</td><td>Sáng thứ Sáu 04/12, trước 09:00</td><td>Cả đội đồng ý phạm vi ở mục 2, điền tên vào mục 3</td></tr>
+<tr><td>Backend xong</td><td>Trưa 04/12</td><td>Migration + test RLS qua hết, đã chạy trên Supabase, có tài khoản demo</td></tr>
+<tr><td>Luồng MVP chạy được</td><td>Tối 04/12</td><td>Hai máy: A xong quest, B thấy số đổi ngay; xếp hạng tuần đổi theo</td></tr>
+<tr><td><b>Nộp hồ sơ Chặng 1</b></td><td><b>Trước 12:00 thứ Bảy 05/12</b></td><td>PDF 16:9, tên <code>08_AI FUS.pdf</code></td></tr>
+<tr><td>Demo hoàn chỉnh</td><td>Tối thứ Bảy 05/12</td><td>Dữ liệu demo nạp sẵn, video dự phòng, deck pitch 10 phút</td></tr>
+<tr><td>Ngày thi</td><td>Chủ nhật 06/12, check-in 12:30</td><td>2 máy tính có demo, sạc, đầu chuyển HDMI</td></tr>
+</table>
+
+<h2>2. Phạm vi</h2>
+<table border="1" cellpadding="6">
+<tr><th>MVP (bắt buộc)</th><th>Điểm cộng (làm ngay sau MVP)</th><th>Nếu còn thời gian</th><th>Chỉ nêu trong slide</th></tr>
+<tr><td>
+<ul>
+<li>Tạo tổ đội, chọn mục tiêu</li>
+<li>Mã mời + QR, vào tổ đội</li>
+<li>Bảng tiến độ rút gọn (hôm nay, tuần)</li>
+<li>Xếp hạng tuần</li>
+<li>Realtime</li>
+<li>RLS + test, người ngoài bị chặn</li>
+<li>i18n en/vi</li>
+</ul>
+</td><td>
+<ul>
+<li>Công tắc chia sẻ</li>
+<li>Đếm số người đã mời</li>
+<li>Thử thách tuần + huy hiệu</li>
+<li>Thử thách theo dịp: mẫu thử thách tuần có sẵn (demo dùng "Mùa thi" vì tháng 12 là mùa thi cuối kỳ), huy hiệu riêng</li>
+<li>Bộ sưu tập mùa tháng 12 (Giáng sinh): vật phẩm ngày, "Đồng lòng", vật phẩm tuần</li>
+<li>Chuỗi ngày + lượt khôi phục chuỗi</li>
+<li>Chụp ảnh khoảnh khắc khi xong quest (Supabase Storage + <code>expo-image-picker</code>, cài bằng <code>npx expo install</code>, repo chưa có)</li>
+</ul>
+</td><td>
+<ul>
+<li>Cổ vũ, Nhắc nhẹ</li>
+<li>Bạn bảo lãnh chuỗi</li>
+<li>Rời tổ đội, chuyển chủ</li>
+<li>Tổng kết tuần bằng AI</li>
+</ul>
+</td><td>
+<ul>
+<li>Video khoảnh khắc (gói Plus)</li>
+<li>Các mùa sau (Tết dương lịch, Tết Nguyên đán, 8/3)</li>
+<li>Bảng điều khiển coach</li>
+<li>Gói Plus / CLB</li>
+</ul>
+</td></tr>
+</table>
+
+<h2>3. Phân công</h2>
+<p>Đội 6 người, mỗi mảng một người chịu trách nhiệm chính. Điền tên vào cột cuối.</p>
+<table border="1" cellpadding="6">
+<tr><th>Mảng</th><th>Việc</th><th>Xong khi</th><th>Người</th></tr>
+<tr><td>Backend</td><td>Migration (bảng, RLS, RPC, Realtime); trigger trên <code>quest_completions</code>; bảng danh mục vật phẩm mùa, danh mục thử thách theo dịp (nạp sẵn Mùa thi, Khai giảng, Năm mới), bộ sưu tập, chuỗi và lượt khôi phục (trao vật phẩm trong trigger, phía máy chủ); bucket Storage cho ảnh khoảnh khắc (thư mục theo tổ đội, chỉ thành viên đọc, chủ ảnh ghi/xóa, tự xóa sau 7 ngày); test RLS chạy trên PGlite; áp lên Supabase; tạo 4 tài khoản demo + dữ liệu</td><td>Test qua hết; 4 mục MVP chạy được bằng SQL</td><td></td></tr>
+<tr><td>App 1</td><td><code>partyRepository</code> (gọi RPC, parse Zod), <code>usePartyStore</code>, Realtime, các command (tạo, vào, rời, đặt thử thách, cổ vũ, nhắc)</td><td>Store nhận số mới khi máy khác xong quest</td><td></td></tr>
+<tr><td>App 2</td><td>Màn Tổ đội, Tạo, Vào bằng mã/QR, Công tắc chia sẻ, Bộ sưu tập mùa (lưới vật phẩm, ô chưa mở để mờ), số chuỗi ngày; nút chụp ảnh sau khi xong quest (camera trên điện thoại, chọn file trên web, nén trước khi tải) và ảnh nhỏ cạnh dòng thành viên; thẻ trên Home; mục trên sidebar; i18n en/vi; cập nhật <code>PRODUCT_SPEC.md</code>, <code>GAME_RULES.md</code></td><td>Chạy trọn kịch bản demo trên web và điện thoại; <code>npm run typecheck</code> sạch</td><td></td></tr>
+<tr><td>Kinh doanh</td><td>Gói và giá, doanh thu 3–6 tháng có công thức, chi phí/người dùng, điểm hòa vốn, bảng cạnh tranh (tự kiểm giá hiện tại của Habitica, Finch, Todoist, TickTick, mẫu Notion), Lean Canvas (PL2)</td><td>Slide Mô hình kinh doanh, Cạnh tranh, PL2</td><td></td></tr>
+<tr><td>Truyền thông + kiểm chứng</td><td>Thông điệp, kênh, CAC, kế hoạch 4 tuần; thử với 5–10 người (sinh viên, thành viên CLB), ghi validation log (PL3); poster</td><td>Slide Vấn đề, Kiểm chứng, Ra mắt & truyền thông, PL3</td><td></td></tr>
+<tr><td>Hồ sơ + pitch</td><td>Ghép PDF theo Master File, sơ đồ kiến trúc, ảnh sản phẩm, PL1 (phiếu prototype), PL4 (khai báo AI & OSS, <code>THIRD_PARTY.md</code>), deck và kịch bản pitch; chọn 10–15 vật phẩm Giáng sinh từ <code>@expo/vector-icons</code> (tên, icon, màu) gửi Backend trước trưa 04/12</td><td>PDF nộp đúng hạn; deck tập đủ 10 phút</td><td></td></tr>
+</table>
+
+<h2>4. Lịch chi tiết</h2>
+<h3>Thứ Sáu 04/12</h3>
+<table border="1" cellpadding="6">
+<tr><th>Giờ</th><th>Backend</th><th>App</th><th>Kinh doanh / Truyền thông / Hồ sơ</th></tr>
+<tr><td>08:00–09:00</td><td colspan="3">Họp 15 phút chốt phạm vi; hỏi founder/BTC (mục 7); mỗi người clone repo, chạy được app</td></tr>
+<tr><td>09:00–12:00</td><td>Migration + trigger + test</td><td>Khung màn hình với dữ liệu giả; repository, store</td><td>Số liệu kinh doanh; bảng câu hỏi thử ý tưởng; khung PDF</td></tr>
+<tr><td>13:00–17:00</td><td>Áp migration, nạp dữ liệu demo, hỗ trợ nối RPC</td><td>Nối RPC thật, Realtime, xếp hạng, công tắc chia sẻ, thử thách tuần, bộ sưu tập mùa, chuỗi ngày, chụp ảnh khoảnh khắc</td><td>Thử với người dùng đợt 1; bảng cạnh tranh; nháp các slide</td></tr>
+<tr><td>19:00–22:00</td><td colspan="3">Chạy thử kịch bản demo trên 2 máy, sửa lỗi; chụp ảnh sản phẩm; hoàn thiện nháp hồ sơ</td></tr>
+</table>
+<h3>Thứ Bảy 05/12</h3>
+<table border="1" cellpadding="6">
+<tr><th>Giờ</th><th>Việc</th></tr>
+<tr><td>07:00–10:00</td><td>Hoàn thiện slide; điền PL1–PL4; khai báo đủ công cụ AI và thư viện (thiếu bị trừ 10 điểm)</td></tr>
+<tr><td>10:00–11:30</td><td>Xuất PDF 16:9; xóa slide bìa Phần 3, slide nhãn đỏ, ô viền đỏ; cả đội soát</td></tr>
+<tr><td><b>Trước 12:00</b></td><td><b>Nộp PDF</b> qua link form đã xác nhận với BTC</td></tr>
+<tr><td>13:00–18:00</td><td>Làm Cổ vũ / Nhắc nhẹ nếu kịp; thử chụp ảnh trên điện thoại thật; sửa lỗi; quay video dự phòng ≤ 90 giây; nạp nhiều bộ dữ liệu demo</td></tr>
+<tr><td>19:00–22:00</td><td>Deck pitch 10 phút (video demo ≤ 60 giây trong deck); tập, bấm giờ, chia người trả lời hỏi đáp</td></tr>
+</table>
+<h3>Chủ nhật 06/12</h3>
+<ul>
+<li>12:30 check-in, dựng booth; đăng nhập sẵn tài khoản demo trên 2 máy.</li>
+<li>13:30–14:25 Chặng 2 Demo Expo: AI FUS là phòng thứ 3; 6 phút (3 phút trình bày + demo, 2 phút hỏi, 1 phút góp ý).</li>
+<li>Golden time: sửa deck theo góp ý.</li>
+<li>14:30–17:05 Chặng 3: AI FUS lên thứ 5; 10 phút trình bày + 5 phút hỏi đáp; không vượt giờ quá 30 giây.</li>
+</ul>
+
+<h2>5. Kịch bản demo</h2>
+<p>Bốn tài khoản: A (web), B (điện thoại), E (thành viên thứ ba, dữ liệu nạp sẵn), C (người ngoài). Mỗi bước ứng với một mục checklist.</p>
+<table border="1" cellpadding="6">
+<tr><th>Bước</th><th>Thao tác</th><th>Giám khảo thấy</th><th>Checklist</th></tr>
+<tr><td>1</td><td>A tạo tổ đội "IELTS 6.5", chọn thử thách theo dịp "Mùa thi", bấm Mời</td><td>Mã 8 ký tự và QR</td><td>Kết nối</td></tr>
+<tr><td>2</td><td>Giám khảo quét QR bằng máy B</td><td>B vào tổ đội, hai bên thấy nhau</td><td>Kết nối</td></tr>
+<tr><td>3</td><td>Giám khảo bấm hoàn thành 1 quest Học tập trên máy A</td><td>Máy B: số của A tăng ngay, thanh thử thách nhích lên</td><td>Tiến độ</td></tr>
+<tr><td>4</td><td>Xem bảng xếp hạng tuần</td><td>Hạng đổi theo hành động vừa rồi</td><td>Xếp hạng</td></tr>
+<tr><td>5</td><td>A chụp ảnh khoảnh khắc cho quest vừa xong; mở Bộ sưu tập trên máy A; giám khảo hoàn thành 1 quest trên máy B (E đã có mặt sẵn)</td><td>Máy B: ảnh của A hiện cạnh dòng của A; A vừa nhận vật phẩm Giáng sinh của ngày; khi B xong, cả đội có mặt, mỗi người nhận vật phẩm "Đồng lòng"; số chuỗi ngày tăng</td><td>Tương tác, điểm cộng</td></tr>
+<tr><td>6</td><td>A tắt chia sẻ "tuần này"</td><td>Máy B: cột tuần của A thành "ẩn"</td><td>Điểm cộng</td></tr>
+<tr><td>7</td><td>C đăng nhập, thử đọc dữ liệu tổ đội bằng id</td><td>Bị từ chối, không thấy gì</td><td>Bảo mật</td></tr>
+</table>
+
+<h2>6. Rủi ro và dự phòng</h2>
+<table border="1" cellpadding="6">
+<tr><th>Rủi ro</th><th>Dự phòng</th></tr>
+<tr><td>Không kịp làm hết</td><td>Giữ MVP + điểm cộng; cắt AI, rời tổ đội, bảo lãnh chuỗi trước, rồi tới Cổ vũ/Nhắc nhẹ</td></tr>
+<tr><td>Không có người vẽ vật phẩm</td><td>Dùng icon có sẵn trong <code>@expo/vector-icons</code> + màu theo mùa; không vẽ hình mới</td></tr>
+<tr><td>Vật phẩm bị giả qua API</td><td>Chỉ trigger phía máy chủ được ghi vào bộ sưu tập; client không có quyền insert; có test RLS cho bảng này</td></tr>
+<tr><td>Tải ảnh lên chậm hoặc lỗi khi demo (mạng yếu, quyền camera)</td><td>Nén ảnh nhỏ trước khi tải; cấp quyền camera sẵn trên máy demo; nạp sẵn 1 ảnh cho E; lỗi tải ảnh không chặn việc hoàn thành quest</td></tr>
+<tr><td>Ảnh bị người ngoài xem</td><td>Policy Storage chỉ cho thành viên tổ đội đọc; thêm bước thử C mở link ảnh vào test bảo mật</td></tr>
+<tr><td>Chưa được chạy migration lên project Supabase dùng chung</td><td>Dùng project Supabase riêng, đổi <code>.env</code>, ghi rõ trong PL1</td></tr>
+<tr><td>Mạng hội trường yếu</td><td>Video dự phòng; mở sẵn app trên 2 máy; điện thoại phát Wi-Fi</td></tr>
+<tr><td>Lộ khóa hoặc dữ liệu</td><td>Không commit <code>.env</code>; chỉ dùng anon key; chạy test RLS trước mỗi lần demo</td></tr>
+<tr><td>Thiếu khai báo AI / mã nguồn mở</td><td>Ghi đủ trong PL4 và <code>THIRD_PARTY.md</code></td></tr>
+<tr><td>Hồ sơ không khớp sản phẩm</td><td>Ảnh trong hồ sơ chụp từ bản chạy thật; người làm hồ sơ chạy thử demo trước khi xuất PDF</td></tr>
+</table>
+
+<h2>7. Câu hỏi còn mở</h2>
+<ul>
+<li>Founder: đội được chạy migration lên project Supabase dùng chung không, hay dùng project riêng?</li>
+<li>BTC: link form nộp hồ sơ chính thức là link nào (đang có 3 link khác nhau)?</li>
+</ul>
+<p>Đã có câu trả lời: founder xác nhận việc lưu ảnh không bị tính là tính năng story, nên chụp ảnh khoảnh khắc là tính năng chính thức (cột Điểm cộng, có trong demo).</p>
+
+<h2>8. Đã có sẵn</h2>
+<ul>
+<li>Báo cáo đề bài, tiêu chí chấm, lịch ngày thi.</li>
+<li>Bản phân tích repo LifeQuest: kiến trúc, schema, điểm gắn tính năng.</li>
+<li>Migration tổ đội, mã mời, công tắc chia sẻ, bảng tiến độ, xếp hạng tuần, thử thách tuần và bộ test RLS (11/11 nhóm qua trên PGlite). Cần chỉnh: đọc tiến độ qua trigger trên <code>quest_completions</code>, xếp hạng theo số ngày hoạt động, mục tiêu theo category; thêm bảng bộ sưu tập mùa, chuỗi và lượt khôi phục.</li>
+</ul>
+</body></html>
